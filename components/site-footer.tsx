@@ -17,7 +17,7 @@ export function SiteFooter() {
           <Mail className="size-4" aria-hidden="true" />
           <span className="min-w-0 [overflow-wrap:anywhere]">Contact / Bug Reports:</span>
           <a href={site.discordUrl} target="_blank" rel="noopener noreferrer" className={footerButton}>
-            <Image src={DISCORD_ICON} alt="" width={16} height={16} className="object-contain" />
+            <Image src={DISCORD_ICON} alt="" width={22} height={22} className="object-contain" />
             Discord Link
           </a>
         </div>
