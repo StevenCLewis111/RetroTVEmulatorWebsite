@@ -4,8 +4,7 @@ import { Download, FolderOpen } from 'lucide-react'
 import { getLatestRelease } from '@/lib/releases'
 import { site } from '@/lib/site'
 
-// Your icon files in public/images/. Change these two names if yours differ.
-const DISCORD_ICON = '/images/DiscordLogo.png'
+// Your icon file in public/images/. Change this name if yours differs.
 const GITHUB_ICON = '/images/GitHubLogo.png'
 
 // The source code button downloads GitHub's own zip of the repository's main branch, so no separate source zip has to be made.
@@ -160,24 +159,6 @@ export default async function DownloadPage() {
 
         <section className="mt-[1.125rem] flex flex-col gap-3 sm:mt-6 sm:gap-3.5">
           <h2 className="font-display mb-1.5 text-2xl text-primary sm:mb-2.5 sm:text-3xl text-center underline decoration-2 underline-offset-[0.3em]">Links</h2>
-          <div className="flex flex-wrap items-center gap-3.5">
-            <a
-              href={site.discordUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={outlineButton}
-            >
-              <Image
-                src={DISCORD_ICON}
-                alt=""
-                width={28}
-                height={28}
-                className="mr-1 object-contain"
-              />
-              Discord Link
-            </a>
-            <span className="text-xs text-muted-foreground sm:text-sm">(For More Info)</span>
-          </div>
           <div className="flex flex-wrap items-center gap-3.5">
             <a href={SOURCE_ZIP_URL} className={outlineButton}>
               <Image
