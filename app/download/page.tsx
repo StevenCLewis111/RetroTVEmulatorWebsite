@@ -8,6 +8,9 @@ import { site } from '@/lib/site'
 const DISCORD_ICON = '/images/DiscordLogo.png'
 const GITHUB_ICON = '/images/GitHubLogo.png'
 
+// The source code button downloads GitHub's own zip of the repository's main branch, so no separate source zip has to be made.
+const SOURCE_ZIP_URL = 'https://github.com/StevenCLewis111/RetroTVEmulator/archive/refs/heads/main.zip'
+
 export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
@@ -176,7 +179,7 @@ export default async function DownloadPage() {
             <span className="text-xs text-muted-foreground sm:text-sm">(For More Info)</span>
           </div>
           <div className="flex flex-wrap items-center gap-3.5">
-            <a href={site.sourceZipGithubUrl} className={outlineButton}>
+            <a href={SOURCE_ZIP_URL} className={outlineButton}>
               <Image
                 src={GITHUB_ICON}
                 alt=""
