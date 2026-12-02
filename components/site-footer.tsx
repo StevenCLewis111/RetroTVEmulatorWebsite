@@ -6,8 +6,8 @@ import { site } from '@/lib/site'
 // Your icon file in public/images/. Change this name if yours differs.
 const DISCORD_ICON = '/images/DiscordLogo.png'
 
-const outlineButton =
-  'inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground'
+const footerButton =
+  'inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-input bg-background px-3 text-sm font-medium text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground'
 
 export function SiteFooter() {
   return (
@@ -16,8 +16,8 @@ export function SiteFooter() {
         <div className="flex min-w-0 flex-wrap items-center gap-2 text-left">
           <Mail className="size-4" aria-hidden="true" />
           <span className="min-w-0 [overflow-wrap:anywhere]">Contact / Bug Reports:</span>
-          <a href={site.discordUrl} target="_blank" rel="noopener noreferrer" className={outlineButton}>
-            <Image src={DISCORD_ICON} alt="" width={28} height={28} className="mr-1 object-contain" />
+          <a href={site.discordUrl} target="_blank" rel="noopener noreferrer" className={footerButton}>
+            <Image src={DISCORD_ICON} alt="" width={16} height={16} className="object-contain" />
             Discord Link
           </a>
         </div>
