@@ -20,15 +20,43 @@ const credits = {
     'GitHub Actions Automation Engine'
   ],
   modules: [
-    'Python Development Environment',
-    'Pygame Engine Core',
-    'FFmpeg Audio & Video Processor',
-    'OpenCV (CV2) Computer Vision Library',
-    'VLC Media Architecture Player'
+    'Python Development Environment — Python Software Foundation',
+    'Pygame Engine Core — with SDL 2 and the libraries pygame bundles',
+    'NumPy — NumPy Developers',
+    'FFmpeg Audio & Video Processor — essentials build by gyan.dev',
+    'OpenCV (CV2) Computer Vision Library — through opencv-python',
+    'VLC Media Player — VideoLAN (libvlc, libdvdcss, vlc-cache-gen)',
+    'python-vlc — VLC for Python',
+    '7-Zip — Igor Pavlov',
+    'faster-whisper & CTranslate2 — SYSTRAN and the OpenNMT Authors (live captions)',
+    'Whisper Speech Models — OpenAI, converted by SYSTRAN',
+    'ONNX Runtime — Microsoft',
+    'Hugging Face tokenizers & huggingface_hub',
+    'PyAV — Python bindings for FFmpeg',
+    'YAMNet Sound Model — Google (caption sound tags)',
+    'psutil — Giampaolo Rodola and contributors',
+    'certifi — trusted certificates for the updater',
+    'libretro API — The RetroArch Team'
+  ],
+  downloads: [
+    'Libretro Emulator Cores — downloaded from libretro by Download Cores, each with its own authors and licence (never shipped with the app)',
+    'Dolphin Sys Folder & PPSSPP Data Files — libretro system files for GameCube and PSP',
+    'Libretro Thumbnails — box art for Scan For Cover Art; the art belongs to each game\'s publisher'
+  ],
+  art: [
+    'Pictures, Icons, Buttons, Controller Drawings, Bezels & Loading Art — drawn and designed by the creator, enhanced with ChatGPT (OpenAI); Eyek0pz420/EYECLOPS helped with the Christmas bezel and the GBA splash screen',
+    'Game Console Logos — made mostly by ChatGPT (OpenAI), with edits directed by the creator',
+    'DVD Loading Video — designed by the creator, enhanced with ChatGPT (OpenAI)',
+    'TV Static Sound — recorded by the creator'
   ],
   licenses: [
+    'Retro TV Emulator — GNU General Public License v3',
     'Pixabay License — Content Summary',
-    'MondaMusic — Content Licensing Credit'
+    'MondaMusic — Content Licensing Credit',
+    'AudioSet Sound Class Names — Google, Creative Commons Attribution 4.0',
+    'JFK Inaugural Address Clip (caption speed test) — public domain',
+    'Every licence in full ships with the app in main/licenses (see CREDITS.txt)',
+    'Console names and logos are trademarks of their owners (Nintendo, Sega, Sony, Atari, SNK and others), used only to name the consoles; Retro TV Emulator is not made, approved or supported by any of them'
   ],
   thanks: [
     'Eyek0pz420/EYECLOPS - Helped with Christmas Bezel/GBA Splashscreen image creation',
@@ -56,10 +84,12 @@ export function CreditsDialog() {
       <DialogContent className="max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="font-display text-2xl">Credits</DialogTitle>
-          <DialogDescription>Tools, frameworks, licenses, and the people who helped.</DialogDescription>
+          <DialogDescription>Tools, frameworks, art, licenses, and the people who helped.</DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-2 mt-2">
           <CreditSection title="Application Frameworks & Engines" items={credits.modules} />
+          <CreditSection title="Downloaded When You Ask" items={credits.downloads} />
+          <CreditSection title="Art & Sound" items={credits.art} />
           <CreditSection title="Web Development Tools" items={credits.tools} />
           <CreditSection title="Media & Content Licenses" items={credits.licenses} />
           <CreditSection title="Special Thanks (Discord Members)" items={credits.thanks} />
