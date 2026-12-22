@@ -43,6 +43,15 @@ const credits = {
     'Dolphin Sys Folder & PPSSPP Data Files — libretro system files for GameCube and PSP',
     'Libretro Thumbnails — box art for Scan For Cover Art; the art belongs to each game\'s publisher'
   ],
+  online: [
+    'This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. — The Movie Database (themoviedb.org): movie names, ratings, cast and posters',
+    'TVmaze (tvmaze.com) — TV show names, episodes, cast and posters, licensed CC BY-SA 4.0',
+    'Information courtesy of IMDb (https://www.imdb.com). Used with permission. — IMDb Non-Commercial Datasets, for recognising movie and show names (personal and non-commercial use)',
+    'Wikidata (CC0) and Wikipedia (CC BY-SA 4.0) — movie ratings and genres when TMDB has none',
+    'MusicBrainz and the Cover Art Archive (MetaBrainz Foundation) — music names and album covers',
+    'SubDL — caption files for your own videos',
+    'Posters, box art and album covers belong to their publishers and studios; they are shown only to picture your own files'
+  ],
   art: [
     'Pictures, Icons, Buttons, Controller Drawings, Bezels & Loading Art — drawn and designed by the creator, enhanced with ChatGPT (OpenAI); Eyek0pz420/EYECLOPS helped with the Christmas bezel and the GBA splash screen',
     'Game Console Logos — made mostly by ChatGPT (OpenAI), with edits directed by the creator',
@@ -89,6 +98,7 @@ export function CreditsDialog() {
         <div className="flex flex-col gap-2 mt-2">
           <CreditSection title="Application Frameworks & Engines" items={credits.modules} />
           <CreditSection title="Downloaded When You Ask" items={credits.downloads} />
+          <CreditSection title="Online Information" items={credits.online} />
           <CreditSection title="Art & Sound" items={credits.art} />
           <CreditSection title="Web Development Tools" items={credits.tools} />
           <CreditSection title="Media & Content Licenses" items={credits.licenses} />

@@ -21,9 +21,10 @@ export const metadata: Metadata = {
 // (visualizer.png may be left out; upper and lower case do not matter) and lays out what it finds:
 // none: a placeholder, one: one picture, two: side by side, three or more: one picture with arrows.
 // alt is the description of the spot; alts (optional) describes each picture in order.
+// more (optional) adds pictures that have their own file names after the numbered ones.
 type CompareTable = { columns: string[]; rows: { label: string; values: string[] }[] };
 
-type TutorialImage = { src: string; alt: string; alts?: string[] };
+type TutorialImage = { src: string; alt: string; alts?: string[]; more?: { src: string; alt: string }[] };
 
 type TutorialTopic = {
   title?: string;
@@ -128,7 +129,7 @@ const sections: TutorialSection[] = [
         title: "Controls Menu",
         intro: "The Controls Menu shows all the controls across the project and what each one does. It is on by default and shows up when you boot the program so you are greeted with a way to understand how to use the program. This can be turned off in the menu and at any time you can use the C key to bring it back up or close it.",
         points: [
-          { label: "TV Controls", text: "The Up/Down arrow keys will change channels. The Left/Right arrow keys will change the volume, N mutes/unmute, M opens/closes the Main Menu, C opens/closes the Controls Menu. To minimize or full screen the program, hit Escape then Enter. If you want to go straight to a channel you can use the number keys to type it in." },
+          { label: "TV Controls", text: "The Up/Down arrow keys will change channels. The Left/Right arrow keys will change the volume, N mutes/unmute, M opens/closes the Main Menu, C opens/closes the Controls Menu. To minimize or full screen the program, hit Escape then Enter. If you want to go straight to a channel you can use the number keys to type it in.", image: { src: "/images/ChannelNumber.png", alt: "Channel number in the top corner over static", more: [{ src: "/images/Muted.png", alt: "Mute icon over static" }, { src: "/images/MinimizePrompt.png", alt: "The minimize or exit prompt shown after pressing Escape" }] } },
           { label: "TV Guide", text: "The W/S keys will move up and down between channels loading a preview window to view what is on each station, A/D move through the time slots moving left and right to see what is on later, Enter will take you to the highlighted channel." },
           { label: "Main Menu", text: "The W/S keys move up and down, A/D move sideways or change a value that adjusts up and down, Enter selects, Escape goes back from sub menus or quits menu. The file explorer is used with the mouse only." },
           { label: "Games", text: "Keyboard (W/A/S/D, Enter, Escape (to quit)) for the game menus navigation, and the controller uses (D-pad, A, B, Start + Select (to quit)). Launched games are played with a controller only." },
@@ -150,9 +151,9 @@ const sections: TutorialSection[] = [
           { label: "Kiosk", text: "This will lock the app for everyday viewing once it is set up: the scheduling and setup options are hidden so they can not be changed." },
           { label: "Loudness Scan", text: "This turns off if you are using the saved gain number that helps equalize audio from show to show, channel to channel. Turning this off does not stop scans." },
           { label: "Pixel Orbiter", text: "This option moves the on-screen picture and text very slightly over time so nothing sits on the same pixels, to help prevent burn-in. Turning it off shows a warning about burn in." },
-          { label: "Closed Captions", text: "This shows captions on the TV stations. The small box beside the switch sets the caption color. The DVD player has its own captions switch. This option is not available in Lite Mode." },
+          { label: "Closed Captions", text: "This shows captions on the TV stations. The small box beside the switch sets the caption color. The DVD player has its own captions switch. This option is not available in Lite Mode.", image: { src: "/images/SystemCaptionsOn.png", alt: "System tab with Closed Captions on and its color box" } },
           { label: "Mono Audio", text: "This mixes the left and right sound into one, for a single speaker or one ear. This is for TV's with only one speaker." },
-          { label: "Reset All Settings", text: "Puts every setting back to its default and clears the saved scan results and TV Guide data after asking you to confirm. Your media files are not deleted even if moved to the app folders." },
+          { label: "Reset All Settings", text: "Puts every setting back to its default and clears the saved scan results and TV Guide data after asking you to confirm. Your media files are not deleted even if moved to the app folders.", image: { src: "/images/ResetSettings.png", alt: "Reset All Settings confirmation" } },
           { label: "Exit Program", text: "This closes the app from the menu." },
         ],
         image: { src: "/images/SystemTab.png", alt: "Retro TV Emulator System tab with the on/off switches" },
@@ -166,14 +167,14 @@ const sections: TutorialSection[] = [
           { label: "Remote Remapping", text: "Changes which key controls what. This is where you would change controls to work on a PC remote." },
           { label: "Performance Mode", text: "On boot a performance mode is chosen for you but you can change it. Lite has menus at 30 fps, greyed out options that wont work, and slower scans. Standard is all normal scans and access to anything that is not performance. Performance unlocks faster scanning, more games, and higher fps. You can change this manually but if you are booted as a Lite computer, you will not have a performance mode." },
           { label: "GPU/CPU", text: "The best options is chosen on boot but you can change the GPU at any time, even change to CPU only. Performance mode has to use a GPU though so any CPU only computer also will not have a performance mode." },
-          { label: "Custom Shell Launcher", text: "This option will start the emulator in place of the Windows desktop so Windows can no longer be accessed. This option combined with Kiosk mode turns the computer into a cable box instead of a computer." },
+          { label: "Custom Shell Launcher", text: "This option will start the emulator in place of the Windows desktop so Windows can no longer be accessed. This option combined with Kiosk mode turns the computer into a cable box instead of a computer.", image: { src: "/images/ShellLauncherWarning.png", alt: "Custom Shell Launcher confirmation" } },
         ],
         image: { src: "/images/AdvancedSettings.png", alt: "Advanced Settings page" },
       },
       {
         title: "Advanced Settings - Remote Remapping",
         intro: "The Remote Remapping will show every action and the key it uses now. Remap Remote goes through the actions one by one. Press the key or PC remote button you want for each. Remap Numbers does the same for the number keys 0 to 9, these are here for any keyboard or remote not registering the number keys.",
-        image: { src: "/images/Remapping.png", alt: "Remote Remapping and Number Remapping page" },
+        image: { src: "/images/Remapping.png", alt: "Remote Remapping and Number Remapping page", more: [{ src: "/images/RemappingCapture.png", alt: "Remap Remote waiting for a key press" }] },
       },
       {
         title: "Advanced Settings - Server Menu",
@@ -182,8 +183,12 @@ const sections: TutorialSection[] = [
           { label: "Server", text: "Click on Server to select/name/edit/reset a server profile. Your stations will be reset (this will not affect your current scheduling, just replace it while editing), and you can set up your server scheduling. When done you can scan for the server and stream those stations and their scheduled media." },
           { label: "User", text: "Click on User to select a Server or leave server mode. Scan for servers and pick one, or leave the menu to go back to your regular scheduling. If you pick a server to stream, select Clear User Choice to remove that server choice. While using a server you can still use your own media on channels not set up on that server." },
         ],
-        image: { src: "/images/server.png", alt: "Server Menu with the Server role active", alts: ["Server Menu with the Server role active, showing server boxes, Manage Server, Rename and Reset Server", "Server Menu with the User role active, showing Server Scan, Pick Server and Clear User Choice"] },
+        image: { src: "/images/server.png", alt: "Server Menu with the Server role active", alts: ["Server Menu with the Server role active, showing server boxes, Manage Server, Rename and Reset Server", "Server Menu with the User role active, showing Server Scan, Pick Server and Clear User Choice"], more: [{ src: "/images/ServerSharePrompt.png", alt: "Prompt asking to share over the network when Server Mode is turned on" }, { src: "/images/ServerRename.png", alt: "Renaming a server profile" }, { src: "/images/ServerProfileHelp.png", alt: "Manage Server help pop-up" }, { src: "/images/ServerEditing.png", alt: "Server Menu while a server profile is being edited" }] },
         imageAfter: { src: "/images/ServerIcon.png", alt: "The server icon's right-click menu by the clock with Open Retro TV Emulator and Stop Server" },
+      },
+      {
+        title: "Advanced Settings - Background Scans",
+        image: { src: "/images/BackgroundScans.png", alt: "Background Scans page", more: [{ src: "/images/ClearHubData.png", alt: "Confirmation shown before clearing HUB data" }] },
       },
     ],
   },
@@ -197,7 +202,7 @@ const sections: TutorialSection[] = [
           { label: "Channel buttons", text: "Channels 05–44, twenty per page. A green dot means the channel is on and a red dot means it is off. Select a channel to open its settings. Once media is added each one of these channel buttons has its own loading bar to show the progress of media scans." },
           { label: "1/2 Arrow button", text: "This button reveals the other page of channels." },
         ],
-        image: { src: "/images/ChannelsTab.png", alt: "Retro TV Emulator Channels tab showing Channels 05 to 24" },
+        image: { src: "/images/ChannelsTab.png", alt: "Retro TV Emulator Channels tab showing Channels 05 to 24", alts: ["Retro TV Emulator Channels tab showing Channels 05 to 24", "Retro TV Emulator Channels tab showing Channels 25 to 44"] },
       },
       {
         title: "Channels Menu - Settings",
@@ -210,14 +215,14 @@ const sections: TutorialSection[] = [
           { label: "Reception Lines", text: "Bands of interference that roll down the picture now and then. It mimics bad reception." },
           { label: "Scan Lines", text: "This option is thin horizontal lines across the picture like a CRT TV. This is not available in Lite mode." },
         ],
-        image: { src: "/images/ChannelsTabSettings.png", alt: "Channels Settings page with the CRT effect switches" },
+        image: { src: "/images/ChannelsTabSettings.png", alt: "Channels Settings page with the CRT effect switches", more: [{ src: "/images/WarpScreen.png", alt: "Warp Screen on inside the TV bezel" }, { src: "/images/FilterStaticNoise.png", alt: "Static Noise filter over the picture" }, { src: "/images/FilterReceptionLines.png", alt: "Reception Lines filter over the picture" }, { src: "/images/FilterScanLines.png", alt: "Scan Lines filter over the picture" }] },
       },
       {
         title: "Channel Menu - Scheduling Settings",
         intro: "Scheduling Settings Menu is where for each channel you tell that channel how to manage your media:",
         points: [
           { label: "On/Off", text: "Turns the channel on or off. The last channel left on cannot be turned off, and turning off the channel you are watching tunes to the next one." },
-          { label: "Music", text: "Makes the channel a Music Visualizer Station with a visualizer instead of video." },
+          { label: "Music", text: "Makes the channel a Music Visualizer Station with a visualizer instead of video.", image: { src: "/images/ClearMusicWarning.png", alt: "Confirmation shown before a channel's music tracks are cleared" } },
           { label: "Name", text: "Name your channel. Up to 12 letters, numbers or spaces, shown on the TV Guide. After typing in your name, Enter will save it." },
           { label: "Number of Episodes", text: "This option will tell the program how many episodes of one series play in a row before another show: One, Two, or Random (Random is one to three episodes depending on the show’s episode count. The more there is, the more in a row you get). Marathon plays through one whole series or movie collection before moving to the next." },
           { label: "Episode Order", text: "In Order follows the episode numbers until all episodes have played and then repeat. Random plays every episode at random once and then repeats." },
@@ -247,7 +252,7 @@ const sections: TutorialSection[] = [
           { label: "Audio track", text: "Pick a track with Enter; the channel remembers it for that show." },
           { label: "Loudness gain", text: "A and D make the show louder or quieter in 1 dB steps, from −12 to +12. Your change also teaches Smart Loudness, which uses it for the series’ other episodes." },
         ],
-        image: { src: "/images/GainAdjustment.png", alt: "Gain button and Audio Track Button" },
+        image: { src: "/images/GainAdjustment.png", alt: "Gain button and Audio Track Button", more: [{ src: "/images/SchedulingWithMedia.png", alt: "Channel settings with the Current Playing Audio Settings button lit" }, { src: "/images/GainBar1.png", alt: "Gain adjustment bar, style 1" }, { src: "/images/GainBar2.png", alt: "Gain adjustment bar, style 2" }] },
       },
       {
         title: "Scheduling Settings - Holiday Schedule",
@@ -262,7 +267,7 @@ const sections: TutorialSection[] = [
       {
         title: "Scheduling Settings - Watermark",
         intro: "When you turn on the Watermark, the program has a default watermark. Click the add button to add your own. Each channel can have its own Watermark. You can find old TV logos or make your own. The image you choose will be added to the folder so you can switch between watermarks later.",
-        image: { src: "/images/Watermark.png", alt: "Watermark on screen" },
+        image: { src: "/images/Watermark.png", alt: "Watermark on screen", alts: ["Watermark on a 16:9 video", "Watermark on a 4:3 video with bars on the sides", "Watermark on a 4:3 video with Stretch to Fit", "Watermark on a 4:3 video with Crop to Fit", "Watermark on a letterboxed 16:9 video inside the TV bezel"] },
       },
       {
         title: "Scheduling Settings - Visualizer",
@@ -315,15 +320,15 @@ const sections: TutorialSection[] = [
         title: "Theme Settings",
         intro: "The Theme Settings let you customize how things look.",
         points: [
-          { label: "Volume Bar", text: "You can choose between two different volume bar styles." },
-          { label: "Channel Static", text: "This changes the color of the static. White (standard), Grey (shows up lighter), Rainbow (colored static shows up heavier), or Theme that matches your theme color choice (colored static shows up heavier). It changes the color of all static from channel static to static filters." },
+          { label: "Volume Bar", text: "You can choose between two different volume bar styles.", image: { src: "/images/VolumeBar.png", alt: "The two volume bar styles" } },
+          { label: "Channel Static", text: "This changes the color of the static. White (standard), Grey (shows up lighter), Rainbow (colored static shows up heavier), or Theme that matches your theme color choice (colored static shows up heavier). It changes the color of all static from channel static to static filters.", image: { src: "/images/StaticChannel.png", alt: "White static", more: [{ src: "/images/StaticGrey.png", alt: "Grey static" }, { src: "/images/StaticRainbow.png", alt: "Rainbow static" }, { src: "/images/StaticTheme.png", alt: "Theme colored static" }] } },
           { label: "Channel Transition", text: "This option is a choice between static between channels or a quick black screen." },
           { label: "Letterboxing", text: "The color of the bars on the sides or top and bottom of videos can either be black or TV grey." },
           { label: "Menu Opacity", text: "This option decides how see-through the menus are, so the show behind stays visible if you need it to." },
           { label: "Background Color", text: "This option changes the color of the menu backgrounds." },
           { label: "Border/Text Color", text: "This option changes the color of the borders, highlights and titles." },
         ],
-        image: { src: "/images/ThemeTab.png", alt: "Retro TV Emulator Theme tab with colour and opacity sliders" },
+        image: { src: "/images/ThemeTab.png", alt: "Retro TV Emulator Theme tab with colour and opacity sliders", more: [{ src: "/images/ThemeColors1.png", alt: "Theme tab with a purple and pink theme" }, { src: "/images/ThemeColors2.png", alt: "System tab with an orange theme" }] },
     },
     topics: [
 
@@ -339,7 +344,7 @@ const sections: TutorialSection[] = [
           { label: "Preview", text: "The preview shows what is playing on the highlighted station." },
           { label: "Time-out", text: "If you stay idle on the TV Guide, after 60 seconds it will take you to the station you were previewing to prevent burn-in." },
         ],
-        image: { src: "/images/TVGuide.png", alt: "Retro TV Emulator TV Guide showing the channel grid and live preview" },
+        image: { src: "/images/TVGuide.png", alt: "Retro TV Emulator TV Guide showing the channel grid and live preview", alts: ["TV Guide with regular text", "TV Guide with big text"] },
     },
     topics: [
 
@@ -354,12 +359,12 @@ const sections: TutorialSection[] = [
           { label: "Arrow button", text: "Shows more game consoles." },
           { label: "All Consoles", text: "Turns every console on or off at once except the DVD Player." },
           { label: "All Settings", text: "If you want to turn on settings across all consoles all at once like auto save and auto load or splash screens, turn this setting on." },
-          { label: "Screen Saver", text: "This will start a moving screen saver when channel 03 sits idle longer than the decided time. It is burn in protection for channel 03." },
+          { label: "Screen Saver", text: "This will start a moving screen saver when channel 03 sits idle longer than the decided time. It is burn in protection for channel 03.", image: { src: "/images/GameScreenSaver.png", alt: "Channel 03 screen saver with the moving logo" } },
           { label: "Screen Saver Timer", text: "How long the menus wait before the screen saver starts." },
           { label: "Game Music", text: "Plays music while you browse the game menus." },
           { label: "Set Music", text: "Picks your own tracks for the game menus." },
         ],
-        image: { src: "/images/GamesTab.png", alt: "Retro TV Emulator Games tab showing the console tiles" },
+        image: { src: "/images/GamesTab.png", alt: "Retro TV Emulator Games tab showing the console tiles", alts: ["Games tab, first page of consoles", "Games tab, second page of consoles", "Games tab, third page of consoles"] },
     },
     topics: [
       {
@@ -373,7 +378,15 @@ const sections: TutorialSection[] = [
           { label: "Captions", text: "Uses saved captions next to files with the same name. If files don’t exist it uses live captions. If your computer does not have enough memory to do this, captions are turned off." },
           { label: "Resume", text: "Starts media again where you stopped it." },
         ],
-        image: { src: "/images/DVDMenu.png", alt: "DVD Video Interactive settings" },
+        image: { src: "/images/DVDMenu.png", alt: "DVD Video Interactive settings", more: [{ src: "/images/DVDButtonMapping.png", alt: "DVD button mapping page" }, { src: "/images/DVDCustomize.png", alt: "DVD customize page" }] },
+      },
+      {
+        title: "DVD & Media Player - On Screen",
+        image: { src: "/images/DVDBrowser.png", alt: "DVD player folder list", more: [{ src: "/images/DVDFileList.png", alt: "DVD player file list" }, { src: "/images/DVDLoading.png", alt: "DVD loading screen" }, { src: "/images/DVDPause.png", alt: "Pause icon in the DVD player" }, { src: "/images/DVDFastForward.png", alt: "Fast-forward icon in the DVD player" }, { src: "/images/DVDQuitPrompt.png", alt: "Exit DVD Player prompt" }] },
+      },
+      {
+        title: "Games Menu - CD Player",
+        image: { src: "/images/CDMenu.png", alt: "CD player settings", more: [{ src: "/images/CDCustomize.png", alt: "CD player customize page" }] },
       },
       {
         title: "Games Settings - Games Menu",
@@ -392,14 +405,15 @@ const sections: TutorialSection[] = [
           { label: "Scan for Cores and Scan for ROMs", text: "Point them at your RetroArch folder or your retro collection; the app finds and sorts the emulator cores, ROMs and BIOS files for you." },
           { label: "Clear Cores, Clear BIOS and Clear ROMs", text: "Forget the app’s core, BIOS and ROM lists. Clearing cores and BIOS also deletes the copies the app made in main/cores; your own files elsewhere are never deleted." },
         ],
-        image: { src: "/images/GameChannelMenu.png", alt: "Games Menu Options page" },
+        image: { src: "/images/GameChannelMenu.png", alt: "Games Menu Options page", more: [{ src: "/images/StickDeadzone.png", alt: "Stick Deadzone page" }, { src: "/images/GamesCustomize.png", alt: "Games customize page" }, { src: "/images/GamesScans.png", alt: "Scan for cores, BIOS and ROMs page" }] },
+      },
+      {
+        title: "Media Organizer",
+        image: { src: "/images/OrganizerOrganize.png", alt: "Media Organizer, Organize tab", more: [{ src: "/images/OrganizerScrapers.png", alt: "Media Organizer, Games scraper" }, { src: "/images/OrganizerVideos.png", alt: "Media Organizer, Videos scraper" }, { src: "/images/OrganizerMusic.png", alt: "Media Organizer, Music scraper" }, { src: "/images/OrganizerCaptions.png", alt: "Media Organizer, Captions scraper" }] },
       },
       {
         title: "Console and Profile Settings",
-        imagePair: [
-          { src: "/images/ConsoleSettings.png", alt: "PlayStation console settings with BIOS, save profiles and Change Disc" },
-          { src: "/images/SaveProfile.png", alt: "Save profile page with Active Profile, Save Now, Load Now, Auto-Save, Auto-Load, Screen Size and TV Bezel" },
-        ],
+        image: { src: "/images/ConsoleSettings.png", alt: "Console settings", alts: ["PlayStation console settings", "Game Boy Advance console settings"], more: [{ src: "/images/SaveProfile.png", alt: "Save profile page with Active Profile, Save Now, Load Now, Auto-Save, Auto-Load and TV Bezel" }, { src: "/images/ConsoleControllerMapping.png", alt: "PlayStation controller mapping page" }, { src: "/images/CoreBrowser.png", alt: "File explorer choosing a console core" }] },
         intro: "Select the console you want to edit. You can add splash screens, change core/bios files, change save profiles, map controllers and turn on bezel options.",
         points: [
           { label: "Select Libretro Core (.dll)", text: "After adding cores in the MENU options, you can switch them in the consoles menu." },
@@ -412,10 +426,7 @@ const sections: TutorialSection[] = [
       },
       {
         title: "Channel 03 Menus",
-        imagePair: [
-          { src: "/images/ConsolePicker.png", alt: "Channel 03 console picker showing the Super Nintendo logo with the other consoles around it" },
-          { src: "/images/GameList.png", alt: "Channel 03 game list for the Super Nintendo with one game highlighted" },
-        ],
+        image: { src: "/images/ConsolePicker.png", alt: "Channel 03 console picker, Carousel style", more: [{ src: "/images/ConsolePickerOne.png", alt: "Channel 03 console picker, One Console style" }, { src: "/images/GameList.png", alt: "Channel 03 game list for the Super Nintendo with one game highlighted" }] },
         intro: "Tune to Channel 03 to see the console picker. It shows the consoles you turned on, plus the DVD player. Select a console to see its games. The highlighted game can be selected to launch the game. The arrows to the right of the roms list will cycle through console lists.",
       },
       {
@@ -478,7 +489,7 @@ const sections: TutorialSection[] = [
       },
       {
         title: "Burn-In Safeguards",
-        noPlaceholder: true,
+        image: { src: "/images/PixelOrbiterWarning.png", alt: "Warning shown when turning off the Pixel Orbiter", more: [{ src: "/images/BezelWarning.png", alt: "Warning shown when turning on a bezel" }, { src: "/images/VisualizerWarning.png", alt: "Warning shown when locking a visualizer style" }, { src: "/images/ScreensaverWarning.png", alt: "Warning shown when turning off the screen saver" }] },
         intro: "Every menu, pop up, or channel has some kind of burn in protection. Menus close after 60 seconds idle, the Pixel Orbiter moves on-screen elements, the game menu screen saver starts when idle for the set time in menu, the TV Guide will take you to the previewed station when idle, all channels fall back to static, the app reboots if it crashes (only helps burn in, if Kiosk mode is on and it launches full screen), and song titles disappear after 60 seconds.",
         points: [
           { label: "Warnings", text: "Turning off the Pixel Orbiter or the screen saver, turning on a bezel, or locking a music station to one visualizer shows a warning about burn in. There is a do not show this again box you can check for each one if you don't want to be reminded later." },
@@ -487,12 +498,12 @@ const sections: TutorialSection[] = [
       },
       {
         title: "Kiosk Mode",
-        noPlaceholder: true,
+        image: { src: "/images/KioskPIN.png", alt: "Kiosk PIN pop-up", more: [{ src: "/images/KioskMode.png", alt: "System tab with Kiosk Mode on" }] },
         intro: "Once everything is set up, you can turn on Kiosk Mode. Scheduling and setup are hidden while the picture, theme and game choices stay available, and the C key no longer opens the Controls Menu and it launches in full screen. In Kiosk Mode the System tab shows only the Kiosk switch and Exit Program. It hides the Channels Tab. Turn Kiosk off to make changes again.",
       },
       {
         title: "Files, Backups & Problem Reports",
-        noPlaceholder: true,
+        image: { src: "/images/SendLogs.png", alt: "Send Logs pop-up" },
         points: [
           { label: "Settings", text: "retro_config.json in the app folder holds your settings, channels and schedule positions; back it up before big changes or you can delete it to start fresh but there is a setting in the app that does the same thing." },
           { label: "Media library", text: "main/media_library/library.sqlite3 holds the scan results. Files are recognized by their content, so moved or renamed files keep their results." },
@@ -507,8 +518,13 @@ const sections: TutorialSection[] = [
 const allSections = sections;
 
 function TutorialImages({ spot, title, stretch }: { spot: TutorialImage; title: string; stretch?: boolean }) {
-  const files = findNumberedImages(spot.src);
-  const alts = files.map((_, i) => spot.alts?.[i] ?? (files.length > 1 ? `${spot.alt} (${i + 1} of ${files.length})` : spot.alt));
+  const numbered = findNumberedImages(spot.src);
+  const extra = (spot.more ?? []).flatMap((picture) => findNumberedImages(picture.src).slice(0, 1).map((src) => ({ src, alt: picture.alt })));
+  const files = [...numbered, ...extra.map((picture) => picture.src)];
+  const alts = [
+    ...numbered.map((_, i) => spot.alts?.[i] ?? (numbered.length > 1 ? `${spot.alt} (${i + 1} of ${numbered.length})` : spot.alt)),
+    ...extra.map((picture) => picture.alt),
+  ];
 
   if (files.length === 0) {
     return (
