@@ -538,7 +538,7 @@ function TutorialImages({ spot, title, stretch }: { spot: TutorialImage; title: 
     return <NumberedImageCarousel images={files.map((src, i) => ({ src, alt: alts[i] }))} title={title} />;
   }
   return (
-    <div className={`flex flex-wrap justify-center gap-4 ${files.length > 1 ? "sm:-mx-10" : ""}`}>
+    <div className={`flex flex-wrap justify-center gap-4 ${files.length > 1 ? "min-[880px]:-mx-10" : ""}`}>
       {files.map((src, i) => (
         <img key={src} src={src} alt={alts[i]} loading="lazy" className={`aspect-video w-full rounded-lg border object-fill shadow-lg ${files.length > 1 ? "sm:w-[calc(50%-0.5rem)]" : "sm:w-[70%]"}`} />
       ))}
@@ -572,7 +572,7 @@ function TopicBody({ topic, noPlaceholder }: { topic: TutorialTopic; noPlacehold
           </div>
         </a>
       ) : topic.imagePair ? (
-        <div className="flex flex-wrap justify-center gap-4 sm:-mx-10">
+        <div className="flex flex-wrap justify-center gap-4 min-[880px]:-mx-10">
           {topic.imagePair.map((spot) => {
             const src = findNumberedImages(spot.src)[0];
             return src ? (
@@ -600,14 +600,14 @@ function TopicBody({ topic, noPlaceholder }: { topic: TutorialTopic; noPlacehold
           </div>
         </div>
       )}
-      {topic.intro && <p className="leading-7 text-muted-foreground">{topic.intro}</p>}
+      {topic.intro && <p className="leading-7 text-muted-foreground min-[880px]:-mx-10">{topic.intro}</p>}
       {topic.steps && (
-        <ol className="flex list-decimal flex-col gap-3 pl-5 text-muted-foreground">
+        <ol className="flex list-decimal flex-col gap-3 pl-5 text-muted-foreground min-[880px]:-mx-10">
           {topic.steps.map((step) => <li key={step} className="pl-1 leading-7">{step}</li>)}
         </ol>
       )}
       {topic.example && (
-        <div className="flex flex-wrap justify-center gap-4">
+        <div className="flex flex-wrap justify-center gap-4 min-[880px]:-mx-10">
           {[topic.example, topic.example2].filter((box): box is string => Boolean(box)).map((box) => (
             <div key={box} className="min-w-[21rem] max-w-full flex-1 overflow-x-auto rounded-lg border bg-card font-mono text-sm leading-6 text-muted-foreground" style={{ padding: "1rem 1.25rem" }}>
               {box.split("\n").map((line, i) => {
@@ -625,7 +625,7 @@ function TopicBody({ topic, noPlaceholder }: { topic: TutorialTopic; noPlacehold
         </div>
       )}
       {topic.points && (
-        <ul className="flex list-disc flex-col gap-3 pl-5 text-muted-foreground">
+        <ul className="flex list-disc flex-col gap-3 pl-5 text-muted-foreground min-[880px]:-mx-10">
           {topic.points.map((point) => (
             <li key={point.label} className="pl-1 leading-7">
               <strong className="font-medium text-foreground">{point.label}: </strong>{point.text}
